@@ -1,0 +1,8 @@
+{
+  "ProfilePath": "C:\\Users\\YourName\\.config\\clash\\profiles\\profile.yml",
+  "Controller": "127.0.0.1:51366",
+  "Secret": "",
+  "ProxyUrl": "http://127.0.0.1:7890",
+  "NoProxy": "localhost,127.0.0.1",
+  "ProxyName": "Hotspot"
+}

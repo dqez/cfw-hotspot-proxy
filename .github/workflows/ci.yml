@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: windows-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install test tools
+        shell: pwsh
+        run: |
+          Install-Module Pester -Scope CurrentUser -Force -SkipPublisherCheck
+          Install-Module PSScriptAnalyzer -Scope CurrentUser -Force
+
+      - name: Lint
+        shell: pwsh
+        run: Invoke-ScriptAnalyzer -Path .\src, .\install.ps1, .\uninstall.ps1 -Recurse -Severity Warning,Error
+
+      - name: Test
+        shell: pwsh
+        run: Invoke-Pester -Script .\tests\CfwHotspotProxy.Tests.ps1

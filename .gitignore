@@ -1,0 +1,15 @@
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+*.bak
+
+# Local config and secrets
+config.json
+*.secret.*
+.env
+
+# PowerShell artifacts
+*.ps1xml
+TestResults/
+coverage/

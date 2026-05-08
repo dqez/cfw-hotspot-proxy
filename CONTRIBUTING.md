@@ -27,5 +27,7 @@ Invoke-Pester -Script .\tests\CfwHotspotProxy.Tests.ps1
 If available, also run:
 
 ```powershell
-Invoke-ScriptAnalyzer -Path .\src, .\install.ps1, .\uninstall.ps1 -Recurse -Severity Warning,Error
+@('.\src', '.\install.ps1', '.\uninstall.ps1') | ForEach-Object {
+    Invoke-ScriptAnalyzer -Path $_ -Recurse -Severity Warning,Error
+}
 ```

@@ -19,7 +19,10 @@ jobs:
 
       - name: Lint
         shell: pwsh
-        run: Invoke-ScriptAnalyzer -Path .\src, .\install.ps1, .\uninstall.ps1 -Recurse -Severity Warning,Error
+        run: |
+          @('.\src', '.\install.ps1', '.\uninstall.ps1') | ForEach-Object {
+            Invoke-ScriptAnalyzer -Path $_ -Recurse -Severity Warning,Error
+          }
 
       - name: Test
         shell: pwsh

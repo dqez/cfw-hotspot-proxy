@@ -111,6 +111,8 @@ Optional linting:
 
 ```powershell
 Install-Module PSScriptAnalyzer -Scope CurrentUser
-Invoke-ScriptAnalyzer -Path .\src, .\install.ps1, .\uninstall.ps1 -Recurse
+@('.\src', '.\install.ps1', '.\uninstall.ps1') | ForEach-Object {
+    Invoke-ScriptAnalyzer -Path $_ -Recurse
+}
 ```
 # cfw-hotspot-proxy
